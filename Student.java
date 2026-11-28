@@ -14,6 +14,8 @@ public class Student extends Users {
     private int age;
     public CareerProfile studentProfile;
 
+    private static final int POINTS_PER_SKILL = 10; //used in calculating the suitability score
+
     private String careerPreferences;
     private int careerSuitabilityScore;
 
@@ -22,10 +24,6 @@ public class Student extends Users {
         this.studentProfile = new CareerProfile(degree, skills);
     }
 
-    //Takes in the students current degree, skills, and career preference, looks at the selected career and generates a suitability score based on that careers requirements and the students current degree and skills
-    public int CalculateSuitabilityScore(Career career) {
-        return careerSuitabilityScore;
-    }
     
     //constructor
     public Student(int id, String fullName, String userName, String password,String dateOfBirth, String address, int age){
@@ -57,5 +55,27 @@ public class Student extends Users {
 
         System.out.println(studentProfile.getDegree());
         System.out.println(studentProfile.getSkills());
+    }
+
+    //used to generate a suitability score for the student, this gets stored later, will be tied to the selected career
+    public int SuitabilityScoreCalculator(Requirements careerRequirements) {
+        int score = 0;
+        int max_score = 100;
+        boolean degreeOk = studentProfile.getDegree().compareTo(careerRequirements.requiredDegree()) >= 0;
+
+        for (Skill skill : careerRequirements.skills()) { //loops over every skill in the requirements, if the student matches it their score is increased //maximum score will be 100
+            if (studentProfile.hasSkill(skill)) {
+                score += POINTS_PER_SKILL;
+            }
+        }
+
+        if (degreeOk)score +=50;
+        if (score > max_score) {score = max_score;}//doesnt allow score to go over 100
+        careerSuitabilityScore = score;
+        return score;
+    }
+
+    public void DisplaySuitabilityScore() {
+        System.out.println(careerSuitabilityScore);
     }
 }

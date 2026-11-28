@@ -1,12 +1,25 @@
 import database.Database;
 
+import java.util.ArrayList;
 import java.util.EnumSet;
-import java.util.Set;
+import java.util.List;
+import java.util.Map;
 
 public class Main {
     private void browse(){}
     private void CareerTest(){}
     private void home(){}
+
+
+    //method used to display the current career suitabilities for the student
+    public static void DisplayCareerSuitability(Map<Career, Integer> scores){
+        List<Map.Entry<Career, Integer>> entries = new ArrayList<>(scores.entrySet());
+        entries.sort(Map.Entry.<Career, Integer>comparingByValue().reversed());
+
+        for (Map.Entry<Career, Integer> entry : entries) {
+            System.out.println(entry.getKey().getCareerName() + ": " + entry.getValue());
+        }
+    }
 
     public static void main(String[] args) {
         System.out.println("Welcome to Kafca, your Ai assisted application designed to help students find their careers.");
@@ -25,10 +38,27 @@ public class Main {
         newStudent.DisplayStudent();
         newStudent.DisplayStudentProfile();
 
-        Career newCareer = new Career(1,"Lead Developer","Coding job", "Coding");
-        newCareer.CreateRequirements(EnumSet.of(Skill.Coding,Skill.Teamwork),Degree.ComputerScience);
+        //have added a CareerRegistry to add all the careers and store them, don't to add students to the registry, because only 1 student can use a single instance of this program at a time
+        CareerRegistry registry = new CareerRegistry(); //registry should only be accessed by the Career advisor
+
+        //Test for creating a new Career and its requirements
+        Requirements tempReq = new Requirements(EnumSet.of(Skill.Coding,Skill.Teamwork),Degree.ComputerScience);
+        Career newCareer = new Career(1,"Lead Developer","Coding job", "Coding",tempReq);
+        registry.addCareer(newCareer);
         newCareer.DisplayCareer();
         newCareer.DisplayCareerRequirements();
+
+        //Test for generating another Career through the registry
+        Requirements tempReq2 = new Requirements(EnumSet.of(Skill.Communication,Skill.Teamwork),Degree.BioMed);
+        Career nurse = new Career(2,"Nursing","Looking after patients", "Medicine",tempReq2);
+        registry.addCareer(nurse);
+
+        //Test to generate a suitability score for the student, compared to a certain career
+        Map<Career, Integer> scores = registry.calculateScores(newStudent);
+        DisplayCareerSuitability(scores); //displays career suitabilities
+
+
+
         }
 
 
