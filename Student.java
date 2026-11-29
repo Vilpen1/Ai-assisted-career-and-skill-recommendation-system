@@ -12,7 +12,7 @@ public class Student extends Users {
     private String dateOfBirth;
     private String address;
     private int age;
-    public CareerProfile studentProfile;
+    public CareerProfile studentProfile; //this holds the students skills and degrees
 
     private static final int POINTS_PER_SKILL = 10; //used in calculating the suitability score
 
@@ -74,6 +74,9 @@ public class Student extends Users {
         careerSuitabilityScore = score;
         return score;
     }
+
+
+
 
     public void DisplaySuitabilityScore() {
         System.out.println(careerSuitabilityScore);

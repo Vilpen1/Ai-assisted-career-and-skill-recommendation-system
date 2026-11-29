@@ -1,5 +1,6 @@
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 //creates a Career registry which can be added to later during run time by a career advisor
@@ -24,7 +25,7 @@ public class CareerRegistry {
 
 
 
-    //maps the Career with the students calculated suitability score
+    //maps all the Careers in the registry with the students calculated suitability score
     public Map<Career, Integer> calculateScores(Student student) {
         Map<Career, Integer> scores = new HashMap<>();
 
@@ -32,6 +33,19 @@ public class CareerRegistry {
             scores.put(career, student.SuitabilityScoreCalculator(career.getRequirements()));
         }
 
+        return scores;
+    }
+
+    //Maps the students career shortlist with a calculated suitability score
+    public Map<Career, Integer> scoreShortlist(Student student) {
+        Map<Career, Integer> scores = new LinkedHashMap<>();
+
+        for (int id : student.studentProfile.getShortlistIds()) {
+            Career career = careers.get(id);
+            if (career != null) {                  // skip careers the admin has deleted
+                scores.put(career, student.SuitabilityScoreCalculator(career.getRequirements()));
+            }
+        }
         return scores;
     }
 }

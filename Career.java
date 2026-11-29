@@ -21,14 +21,14 @@ public class Career {
     public int getId() {
         return id;
     }
-    public String getCareerName(){
-        return careerName;
-    }
+
+    public String getCareerName(){return careerName;}
 
     public void DisplayCareer(){
         System.out.println(careerName);
         System.out.println(careerDescription);
     }
+
 
     public void DisplayCareerRequirements() {
         System.out.println(careerRequirements.skills());
@@ -39,6 +39,10 @@ public class Career {
 
     public Requirements getRequirements() {
         return careerRequirements;
+    }
+
+    public Set<Skill> getSkills() {
+        return careerRequirements.skills();
     }
 
 

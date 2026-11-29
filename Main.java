@@ -53,11 +53,23 @@ public class Main {
         Career nurse = new Career(2,"Nursing","Looking after patients", "Medicine",tempReq2);
         registry.addCareer(nurse);
 
-        //Test to generate a suitability score for the student, compared to a certain career
+        //Test to generate a suitability score for the student, compared to the careers in the registry
         Map<Career, Integer> scores = registry.calculateScores(newStudent);
-        DisplayCareerSuitability(scores); //displays career suitabilities
+        DisplayCareerSuitability(scores);//displays career suitabilities
 
 
+        //Test for the skill miss and match
+        System.out.println(newStudent.studentProfile.SkillMatch(newCareer.getRequirements()));
+        System.out.println(newStudent.studentProfile.SkillMissing(newCareer.getRequirements()));
+
+        //Test for student shortlist
+        newStudent.studentProfile.addToShortlist(1);
+        newStudent.studentProfile.addToShortlist(2);
+
+        //display the student shortlist alongside their calculated suitability score
+        Map<Career, Integer> shortlist = registry.scoreShortlist(newStudent);
+        shortlist.forEach((career, score) ->
+                System.out.println(career.getCareerName() + ": " + score + " points"));
 
         }
 
