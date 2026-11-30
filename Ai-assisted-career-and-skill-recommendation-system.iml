@@ -7,5 +7,8 @@
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
+    <orderEntry type="library" exported="" name="lib" level="project" />
+    <orderEntry type="library" exported="" name="jlfgr" level="project" />
+    <orderEntry type="library" exported="" name="postgresql-42.7.14" level="project" />
   </component>
 </module>

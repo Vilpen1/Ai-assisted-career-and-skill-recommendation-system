@@ -1,6 +1,7 @@
 package Sessions;
 
 import java.util.*;
+import java.util.regex.Pattern;
 
 /*
 * Description
@@ -25,6 +26,7 @@ public class Users {
 
     /* HASHMAPS */
     private HashMap<String, String> LoginInfo = new HashMap<String, String>(); // Username & Password
+    //A lot of lists today
 
     private boolean Login(){
         Scanner in = new Scanner(System.in);
@@ -126,7 +128,7 @@ public class Users {
     private void  Initialisation(){
         this.LoginInfo.put("PostgreSuperAdmin", "kafka");//Super Admin for Postgre
         this.LoginInfo.put("PostgreSuperAdminPassword", "kafka123");
-    } // this key needs to be hidden from git.
+    } // Placed in DB as this is Automatic on startup
 
     public void addUser(String username, String password){
         this.LoginInfo.put("username", username);
@@ -139,9 +141,23 @@ public class Users {
 }
 
 class Verification{
+    //This is a service and thus will be moved.
 
     private String username;
     private String password;
+
+    private static final Pattern STUDENT_ID_PATTERN = Pattern.compile("^\\d{9}$");
+
+    private static final Pattern EMAIL_PATTERN = Pattern.compile("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    private void Empty(){
+        if(username.trim().isEmpty()){
+            System.out.println("Username is empty");
+        }
+
+        if (password.trim().isEmpty()){
+            System.err.println("Password is empty");
+        }
+    }
 
     private boolean ExistsCheck(){
         return false;

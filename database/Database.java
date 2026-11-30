@@ -6,18 +6,16 @@ import java.sql.*;
 
 public class Database {
     private static String dbURL = "jdbc:postgresql://localhost:5432/postgres";
-    private static String username = "kafka";
-    private static String password = "kafka123";
+    private static String username ;
+    private static String password ;
     private static Connection db;
 
 
-    /*public database.Database(String dbURL, String username, String password) {
-        this.dbURL = dbURL;
-        this.username = username;
-        this.password = password;
+    public Database() {
+
     }
 
-     */
+
 
     public void Connect() {
 
@@ -29,12 +27,12 @@ public class Database {
         }
     }
 
-    public void Disconnect() {
+    public void Disconnect() throws SQLException {
         try {
-            db.close();
+            db.close(); //this mf is null and caused the crash
             System.out.println("database.Database successfully closed");
-        } catch (SQLException e) {
-            System.out.println("Failed to close database connection");
+        } catch (NullPointerException e) {
+            System.out.println("Connection datatype 'db' is NULL");
         }
     }
 
