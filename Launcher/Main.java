@@ -1,3 +1,5 @@
+package Launcher;
+
 import database.Database;
 
 public class Main {

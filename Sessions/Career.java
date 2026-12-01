@@ -1,3 +1,5 @@
+package Sessions;
+
 public class Career {
     private int id;
     private String careerName;

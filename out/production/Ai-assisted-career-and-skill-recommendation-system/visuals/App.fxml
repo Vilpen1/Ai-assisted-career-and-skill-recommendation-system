@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.*?>
+
+
+
+
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="visuals.AppController"
+            prefHeight="400.0" prefWidth="600.0">
+
+    <!-- Top -->
+
+    <!-- Left -->
+
+    <!-- Center -->
+    <center>
+        <HBox spacing="20">
+            <VBox spacing="14" VBox.vgrow="ALWAYS" styleClass="card-pane">
+                  <padding>
+                      <Insets top="20" right="20" bottom="20" left="20" />
+                  </padding>
+                <VBox>
+                    <Label text="FirstName" styleClass="field-label"/>
+                    <TextField fx:id="firstnameField" />
+                </VBox>
+                <VBox>
+                    <Label text="LastName" styleClass="field-label" />
+                    <TextField fx:id="lastnameField" />
+                </VBox> <!--Join First and Lastname at assignment-->
+                <VBox>
+                    <Label text="Username" styleClass="field-label"/>
+                    <TextField fx:id="usernameField"  onAction="#onLoginClick" promptText="...@domain.com" styleClass="text-input"/>
+                </VBox>
+            </VBox>
+        </HBox>
+    </center>
+
+    <!-- Right -->
+
+    <!-- Bottom -->
+
+
+</BorderPane>
