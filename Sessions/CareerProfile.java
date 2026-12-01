@@ -1,3 +1,9 @@
+package Sessions;
+
+import database.Degree;
+import database.Requirements;
+import database.Skill;
+
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.LinkedHashSet;

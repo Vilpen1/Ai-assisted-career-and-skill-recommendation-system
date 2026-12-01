@@ -1,8 +1,7 @@
-import Sessions.Users;
-import java.util.Collections;
-import java.time.LocalDate;
-import java.util.EnumSet;
+package Sessions;
+
 import java.util.Set;
+import database.*;
 
 public class Student extends Users {
     private int id;
@@ -19,7 +18,7 @@ public class Student extends Users {
     private String careerPreferences;
     private int careerSuitabilityScore;
 
-    //Student creates their own career profile; adds their Degrees, skills and any preferences
+    //Sessions.Student creates their own career profile; adds their Degrees, skills and any preferences
     public void CreateStudentProfile(Degree degree, Set<Skill> skills) {
         this.studentProfile = new CareerProfile(degree, skills);
     }
@@ -27,7 +26,7 @@ public class Student extends Users {
     
     //constructor
     public Student(int id, String fullName, String userName, String password,String dateOfBirth, String address, int age){
-        super(userName, password ); //matches the username/password from the User class to the Student class
+        super(userName, password ); //matches the username/password from the User class to the Sessions.Student class
         this.id = id;
         this.fullName = fullName;
         this.userName = userName;
@@ -41,7 +40,7 @@ public class Student extends Users {
 
     //display the student that was made in Main
     public void DisplayStudent(){
-        System.out.println("Student ID: " + id);
+        System.out.println("Sessions.Student ID: " + id);
         System.out.println("Full Name: " + fullName);
         System.out.println("Username: " + userName);
         System.out.println("Password: " + password);

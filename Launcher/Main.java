@@ -1,10 +1,13 @@
-import database.Database;
+package Launcher;
 
-import java.util.ArrayList;
-import java.util.EnumSet;
-import java.util.List;
-import java.util.Map;
+import Sessions.*;
+import database.*;
 
+import javafx.application.Application;
+import visuals.AppInterFace;
+
+import java.sql.SQLException;
+import java.util.*;
 public class Main {
     private void browse(){}
     private void CareerTest(){}
@@ -24,9 +27,16 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("Welcome to Kafca, your Ai assisted application designed to help students find their careers.");
 
-        Database db = new Database();
-       // db.Connect();
-        // db.Disconnect();
+        Database db = new Database("kafka", "kafka123");
+        db.Connect();
+        Application.launch(AppInterFace.class,args);
+        try {
+            db.Disconnect();
+        } catch (SQLException e) {
+            System.err.println("Disconnection to Database has failed."+e.getMessage());;
+        }
+
+
         // helloooo
 
 
@@ -38,7 +48,7 @@ public class Main {
         newStudent.DisplayStudent();
         newStudent.DisplayStudentProfile();
 
-        //have added a CareerRegistry to add all the careers and store them, don't to add students to the registry, because only 1 student can use a single instance of this program at a time
+        //have added a Sessions.CareerRegistry to add all the careers and store them, don't to add students to the registry, because only 1 student can use a single instance of this program at a time
         CareerRegistry registry = new CareerRegistry(); //registry should only be accessed by the Career advisor
 
         //Test for creating a new Career and its requirements
