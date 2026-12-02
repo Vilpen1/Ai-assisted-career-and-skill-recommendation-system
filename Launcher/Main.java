@@ -1,11 +1,14 @@
 package Launcher;
 
+import Sessions.Career;
 import database.Database;
 import visuals.AppInterFace;
 
 import javafx.application.Application;
 
 import java.sql.SQLException;
+import java.util.EnumSet;
+import java.util.Map;
 
 public class Main {
 
@@ -22,13 +25,47 @@ public class Main {
         }
 
     }
+    /*
+    //Test for creating a student and their respective student profile
+    Student newStudent = new Student(1, "Fair","Vilpen","dude","12/05/2006","65 eliz",21);
+        newStudent.CreateStudentProfile(Degree.ComputerScience,EnumSet.of(Skill.Coding, Skill.Teamwork) );
+        newStudent.studentProfile.addSkill(Skill.ForeignLanguages);
+        newStudent.DisplayStudent();
+        newStudent.DisplayStudentProfile();
+
+    //have added a Sessions.CareerRegistry to add all the careers and store them, don't to add students to the registry, because only 1 student can use a single instance of this program at a time
+    CareerRegistry registry = new CareerRegistry(); //registry should only be accessed by the Career advisor
+
+    //Test for creating a new Career and its requirements
+    Requirements tempReq = new Requirements(EnumSet.of(Skill.Coding,Skill.Teamwork),Degree.ComputerScience);
+    Career newCareer = new Career(1,"Lead Developer","Coding job", "Coding",tempReq);
+        registry.addCareer(newCareer);
+        newCareer.DisplayCareer();
+        newCareer.DisplayCareerRequirements();
+
+    //Test for generating another Career through the registry
+    Requirements tempReq2 = new Requirements(EnumSet.of(Skill.Communication,Skill.Teamwork),Degree.BioMed);
+    Career nurse = new Career(2,"Nursing","Looking after patients", "Medicine",tempReq2);
+        registry.addCareer(nurse);
+
+    //Test to generate a suitability score for the student, compared to the careers in the registry
+    Map<Career, Integer> scores = registry.calculateScores(newStudent);
+    DisplayCareerSuitability(scores);//displays career suitabilities
 
 
-        private void browse(){
-        }
+    //Test for the skill miss and match
+        System.out.println(newStudent.studentProfile.SkillMatch(newCareer.getRequirements()));
+        System.out.println(newStudent.studentProfile.SkillMissing(newCareer.getRequirements()));
 
-        private void CareerTest(){
-        }
-        private void home(){}
+    //Test for student shortlist
+        newStudent.studentProfile.addToShortlist(1);
+        newStudent.studentProfile.addToShortlist(2);
+
+    //display the student shortlist alongside their calculated suitability score
+    Map<Career, Integer> shortlist = registry.scoreShortlist(newStudent);
+        shortlist.forEach((career, score) ->
+            System.out.println(career.getCareerName() + ": " + score + " points"));
+*/
+
 }
 

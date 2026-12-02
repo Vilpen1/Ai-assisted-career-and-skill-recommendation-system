@@ -33,7 +33,7 @@
                     <TextField fx:id="usernameField" promptText="...@domain.com" styleClass="text-input" />
 
                     <Label styleClass="field-label" text="Password" />
-                    <TextField fx:id="firstnameField" promptText="password" styleClass="text-input" />
+                    <PasswordField fx:id="passwordField" promptText="password" styleClass="text-input" />
 
                     <HBox spacing="20">
                         <Button fx:id="btnRegister" onAction="#RegistrationWindow" styleClass="button-secondary" text="Register" />
