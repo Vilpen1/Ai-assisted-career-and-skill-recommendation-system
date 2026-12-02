@@ -1,29 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.layout.*?>
 
-
-
-
-
-<BorderPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="visuals.AppController"
-            prefHeight="400.0" prefWidth="600.0">
+<BorderPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="visuals.AppController">
 
     <!-- Top -->
     <top>
         <MenuBar>
             <Menu text="Help">
                 <items>
-                    <MenuItem text="Help..."/>
-                    <MenuItem text="About..."/>
-                    <MenuItem text="Contact.."/>
+                    <MenuItem text="Help..." />
+                    <MenuItem text="About..." />
+                    <MenuItem text="Contact.." />
                 </items>
             </Menu>
         </MenuBar>
@@ -32,29 +22,26 @@
 
     <!-- Center -->
     <center>
-        <HBox spacing="20" alignment="CENTER">
-            <VBox spacing="14" VBox.vgrow="ALWAYS" styleClass="card-pane">
+        <HBox alignment="CENTER" spacing="20">
+            <VBox alignment="CENTER" spacing="14" styleClass="card-pane" VBox.vgrow="ALWAYS">
                   <padding>
-                      <Insets top="20" right="20" bottom="20" left="20" />
+                      <Insets bottom="20" left="20" right="20" top="20" />
                   </padding>
-                <VBox>
-                    <Label text="FirstName" styleClass="field-label"/>
-                    <TextField fx:id="firstnameField" />
-                </VBox>
-                <VBox>
-                    <Label text="LastName" styleClass="field-label" />
-                    <TextField fx:id="lastnameField" />
-                </VBox> <!--Join First and Lastname at assignment-->
-                <VBox>
-                    <Label text="Username" styleClass="field-label"/>
-                    <TextField fx:id="usernameField"  promptText="...@domain.com" styleClass="text-input"/>
+
+                <VBox alignment="CENTER" spacing="5">
+                    <Label styleClass="field-label" text="Username" />
+                    <TextField fx:id="usernameField" promptText="...@domain.com" styleClass="text-input" />
+
+                    <Label styleClass="field-label" text="Password" />
+                    <PasswordField fx:id="passwordField" promptText="password" styleClass="text-input" />
+
+                    <HBox spacing="20">
+                        <Button fx:id="btnRegister" onAction="#RegistrationWindow" styleClass="button-secondary" text="Register" />
+                        <Button fx:id="btnLogin" onAction="#onLoginClick" styleClass="button-primary" text="Login" />
+                    </HBox>
                 </VBox>
 
                 <!-- Action Buttons -->
-                <HBox spacing="12" alignment="CENTER_RIGHT">
-                    <Button fx:id="btnRegister" text="Register" onAction="#RegistrationWindow" styleClass="button-secondary"/>
-                    <Button fx:id="btnLogin" text="Login" onAction="#onLoginClick" styleClass="button-primary"/>
-                </HBox>
             </VBox>
         </HBox>
     </center>
