@@ -6,6 +6,7 @@ import visuals.AppInterFace;
 
 import javafx.application.Application;
 
+import java.io.IOException;
 import java.sql.SQLException;
 import java.util.EnumSet;
 import java.util.Map;
@@ -24,10 +25,11 @@ public class Main {
             System.err.println("There was Nothing to Disconnect"+e.getMessage());
         }
 
+
     }
     /*
     //Test for creating a student and their respective student profile
-    Student newStudent = new Student(1, "Fair","Vilpen","dude","12/05/2006","65 eliz",21);
+    StudentController newStudent = new StudentController(1, "Fair","Vilpen","dude","12/05/2006","65 eliz",21);
         newStudent.CreateStudentProfile(Degree.ComputerScience,EnumSet.of(Skill.Coding, Skill.Teamwork) );
         newStudent.studentProfile.addSkill(Skill.ForeignLanguages);
         newStudent.DisplayStudent();

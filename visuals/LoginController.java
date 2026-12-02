@@ -1,8 +1,6 @@
 package visuals;
 
 
-import Sessions.Users;
-
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -10,9 +8,7 @@ import javafx.scene.control.*;
 import javafx.stage.Stage;
 import javafx.scene.*;
 
-import java.util.*;
-
-public class AppController {
+public class LoginController {
     @FXML
     private TextField Datelabel;
     @FXML
