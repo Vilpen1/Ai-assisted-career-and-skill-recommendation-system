@@ -11,10 +11,7 @@ import javafx.scene.*;
 public class LoginController {
     @FXML
     private TextField Datelabel;
-    @FXML
-    private TextField firstnameField;
-    @FXML
-    private TextField lastnameField;
+
     @FXML
     private TextField usernameField;
     @FXML
@@ -31,26 +28,14 @@ public class LoginController {
         Datelabel.setText("Hello World!");
     }
 
-    @FXML
-    public void onRegisterClick(ActionEvent event) {
-        String username = usernameField.getText();
-        String firstname =  firstnameField.getText();
-        String lastname = lastnameField.getText();
-        //Date dateOfBirth = datePicker.getText();
-        if(event.getSource().equals(btnRegister)){
 
-        }
-        // Must send data in text fields directly to verification
-        //Move to register Window
-    }
 
     @FXML
     public void onLoginClick(ActionEvent event) {
         //Launches the next Window Automatically
         //Auto Close on Completion
-        if (event.getSource().equals(btnLogin)){
-
-        }
+        String username = usernameField.getText();
+        String password = passwordField.getText();
     }
 
     @FXML
