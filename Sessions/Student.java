@@ -11,6 +11,9 @@ public class Student extends Users {
     private String dateOfBirth;
     private String address;
     private int age;
+    private String gender;
+    private String Firstname;
+    private String Lastname;
     public CareerProfile studentProfile; //this holds the students skills and degrees
 
     private static final int POINTS_PER_SKILL = 10; //used in calculating the suitability score
@@ -73,6 +76,18 @@ public class Student extends Users {
         careerSuitabilityScore = score;
         return score;
     }
+
+    private void CreateFullName(String FirstName, String LastName){
+        StringBuilder s = new StringBuilder(FirstName);
+        String[] data = FirstName.split(" ");
+        s.delete(0, FirstName.length());
+        for(int i = 0; i<= data.length-1; i++) {
+            s.insert(0,data[data.length-i-1] + " ");
+            // This builds the FirstName Regularly then
+        }
+        s.insert(s.length(),LastName);
+        //Adds the Lastname at the end
+    } // works with GUI midnight.
 
 
 

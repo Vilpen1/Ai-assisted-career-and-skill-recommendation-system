@@ -13,20 +13,17 @@ import java.util.regex.Pattern;
 * Notfound errors asks the user to create a profile
 * */
 
+/// This class works as the Verification Service
+
 public class Users {
     private String Username;
     private String Password;
-    private String Blank = "Blank";
-    private int IntBlank = 0;
-    private float FloatBlank = 0.0f;
-    private boolean LoggedIn;
 
-    /* INTEGERS */
-    private int SessionID;
+
+    private boolean LoggedIn;
 
     /* HASHMAPS */
     private HashMap<String, String> LoginInfo = new HashMap<String, String>(); // Username & Password
-    //A lot of lists today
 
     private boolean Login(){
         Scanner in = new Scanner(System.in);
@@ -68,25 +65,6 @@ public class Users {
         }; //this does nothing currently 09/11/2026
 
     }
-    public boolean Login_AttemptCounter(){
-        boolean flag = false;
-        int count = 0;
-        while (count < 5){
-            flag = Login();
-            if (flag){
-
-                break;
-            }
-            count++;
-        }
-        if (count == 5){
-            System.out.println("Login Failed");
-        }
-        return flag ;
-    }
-    // has a counter system to keep the user from trying an unreasonable amount of times if credentials aren't known.
-    // Can be improved to have scalability in mind.
-
     public boolean Logout(){
         boolean flag = false;
 
@@ -125,6 +103,8 @@ public class Users {
         return flag;
     }
 
+
+
     private void  Initialisation(){
         this.LoginInfo.put("PostgreSuperAdmin", "kafka");//Super Admin for Postgre
         this.LoginInfo.put("PostgreSuperAdminPassword", "kafka123");
@@ -135,12 +115,15 @@ public class Users {
         this.LoginInfo.put("password", password);
     }
 
-    //Constructor
+    //Constructors
+    public Users(){
+
+    }
     public Users(String username, String password) {
     }
 }
 
-class Verification{
+class Verification extends Users{
     //This is a service and thus will be moved.
 
     private String username;
@@ -149,6 +132,20 @@ class Verification{
     private static final Pattern STUDENT_ID_PATTERN = Pattern.compile("^\\d{9}$");
 
     private static final Pattern EMAIL_PATTERN = Pattern.compile("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+
+    private String getFullName(String FirstName, String LastName){
+        StringBuilder s = new StringBuilder(FirstName);
+        String[] data = FirstName.split(" ");
+        s.delete(0, FirstName.length());
+        for(int i = 0; i<= data.length-1; i++) {
+            s.insert(0,data[data.length-i-1] + " ");
+            // This builds the FirstName Regularly then
+        }
+        s.insert(s.length(),LastName);
+        //Adds the Lastname at the end
+        return s.toString();
+    } //This is only for Registration of a new student
+
     private void Empty(){
         if(username.trim().isEmpty()){
             System.out.println("Username is empty");
