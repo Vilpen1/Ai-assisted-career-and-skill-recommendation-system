@@ -1,6 +1,5 @@
 package visuals;
 
-
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -16,8 +15,7 @@ public class LoginController {
     private TextField usernameField;
     @FXML
     private PasswordField passwordField;
-    @FXML
-    private DatePicker datePicker;
+
     @FXML
     private Button btnLogin;
     @FXML
@@ -34,14 +32,25 @@ public class LoginController {
     public void onLoginClick(ActionEvent event) {
         //Launches the next Window Automatically
         //Auto Close on Completion
-        String username = usernameField.getText();
-        String password = passwordField.getText();
+        //replace true with verification call
+        if(true){
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXML/Career.fxml"));
+                Parent CareerWindow = (Parent) loader.load();
+                Stage stage = new Stage();
+                stage.setTitle("Career Profile Window");
+                stage.setScene(new Scene(CareerWindow));
+                stage.show();
+            } catch (Exception e) {
+                System.err.println("Problem Launching new window"+e.getMessage());;
+            }
+        }
     }
 
     @FXML
     public void RegistrationWindow(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("Registration.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXML/Registration.fxml"));
             Parent RegWindow = (Parent) loader.load();
             Stage stage = new Stage();
             stage.setTitle("Registration Window");

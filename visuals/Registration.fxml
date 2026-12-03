@@ -1,23 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
 <?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="visuals.RegistrationController"
-            prefHeight="400.0" prefWidth="600.0">
-
-    <VBox>
-        <Label text="FirstName" styleClass="field-label"/>
-        <TextField fx:id="firstnameField" />
-    </VBox>
-    <VBox>
-        <Label text="LastName" styleClass="field-label" />
-        <TextField fx:id="lastnameField" />
-    </VBox> <!--Join First and Lastname at assignment-->
-
+            prefHeight="800.0" prefWidth="800.0">
+    <center>
+        <HBox alignment="CENTER" spacing="10">
+            <VBox>
+                <Label text="FirstName" styleClass="field-label"/>
+                <TextField fx:id="firstnameField" promptText="name..." styleClass="text-input"/>
+            </VBox>
+            <VBox>
+                <Label text="LastName" styleClass="field-label" />
+                <TextField fx:id="lastnameField" promptText="surname..." styleClass="text-input"/>
+            </VBox> <!--Join First and Lastname at assignment-->
+        </HBox>
+    </center>
 </BorderPane>
+
