@@ -35,7 +35,7 @@ public class LoginController {
         //replace true with verification call
         if(true){
             try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXML/Career.fxml"));
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("Career.fxml"));
                 Parent CareerWindow = (Parent) loader.load();
                 Stage stage = new Stage();
                 stage.setTitle("Career Profile Window");
@@ -50,7 +50,7 @@ public class LoginController {
     @FXML
     public void RegistrationWindow(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXML/Registration.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("Registration.fxml"));
             Parent RegWindow = (Parent) loader.load();
             Stage stage = new Stage();
             stage.setTitle("Registration Window");
