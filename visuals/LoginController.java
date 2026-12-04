@@ -31,7 +31,7 @@ public class LoginController {
     @FXML
     public void onLoginClick(ActionEvent event) {
         //Launches the next Window Automatically
-        //Auto Close on Completion
+        //Auto Close on Completion getStage() stage.close()
         //replace true with verification call
         if(true){
             try {

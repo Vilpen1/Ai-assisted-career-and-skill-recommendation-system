@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="visuals.CareerController"
+            prefHeight="550.0" prefWidth="550.0">
+    <top>
+        <MenuBar>
+            <Menu text="File">
+                <MenuItem text="edit" />
+                <MenuItem text="delete"/>
+                <MenuItem text="upload"/>
+            </Menu>
+
+            <Menu text="Help">
+                <MenuItem text="about"/>
+                <MenuItem text="help"/>
+            </Menu>
+        </MenuBar>
+    </top>
+    <center>
+        <HBox alignment="CENTER" spacing="10">
+            <ComboBox fx:id="careerDegree" promptText="select"/>
+            <ComboBox fx:id="careerSkill" promptText="select"/>
+
+        </HBox>
+    </center>
+
+</BorderPane>

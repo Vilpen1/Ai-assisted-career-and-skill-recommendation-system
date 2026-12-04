@@ -19,4 +19,9 @@ public class CareerController {
         careerSkill.getItems().clear();
         careerSkill.getItems().addAll(dataSkill);
     }
+
+    @FXML
+    public void TableView(){
+
+    }
 }
