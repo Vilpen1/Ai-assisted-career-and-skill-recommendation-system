@@ -33,18 +33,20 @@ public class LoginController {
         //Launches the next Window Automatically
         //Auto Close on Completion getStage() stage.close()
         //replace true with verification call
-        if(true){
-            try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("Career.fxml"));
-                Parent CareerWindow = (Parent) loader.load();
-                Stage stage = new Stage();
-                stage.setTitle("Career Profile Window");
-                stage.setScene(new Scene(CareerWindow));
-                stage.show();
-            } catch (Exception e) {
-                System.err.println("Problem Launching new window"+e.getMessage());;
-            }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("Career.fxml"));
+            Parent CareerWindow = (Parent) loader.load();
+            //Close current window
+            Stage stage = (Stage) btnLogin.getScene().getWindow();
+            stage.close();
+            stage = new Stage();
+            stage.setTitle("Career Profile Window");
+            stage.setScene(new Scene(CareerWindow));
+            stage.show(); //Open New Window
+        } catch (Exception e) {
+            System.err.println("Problem Launching new window: "+e.getMessage());;
         }
+
     }
 
     @FXML
@@ -52,12 +54,14 @@ public class LoginController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("Registration.fxml"));
             Parent RegWindow = (Parent) loader.load();
-            Stage stage = new Stage();
+            Stage stage = (Stage) btnLogin.getScene().getWindow();
+            stage.close();
+            stage = new Stage();
             stage.setTitle("Registration Window");
             stage.setScene(new Scene(RegWindow));
             stage.show();
         } catch (Exception e) {
-            System.err.println("Problem Launching new window"+e.getMessage());;
+            System.err.println("Problem Launching new window: "+e.getMessage());;
         }
     }
 }

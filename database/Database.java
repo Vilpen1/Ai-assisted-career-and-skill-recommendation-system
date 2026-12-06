@@ -29,7 +29,7 @@ public class Database {
     public void Disconnect() throws NullPointerException {
         try {
             db.close();
-            System.out.println("database.Database successfully closed");
+            System.out.println("Database successfully closed");
         } catch (SQLException e) {
             System.out.println("Failed to close database connection");
         }

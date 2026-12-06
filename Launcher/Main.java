@@ -22,7 +22,7 @@ public class Main {
         try {
             db.Disconnect();
         } catch (NullPointerException e) {
-            System.err.println("There was Nothing to Disconnect"+e.getMessage());
+            System.err.println("There was Nothing to Disconnect: "+e.getMessage());
         }
 
 
