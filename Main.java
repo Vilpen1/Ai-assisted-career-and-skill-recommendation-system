@@ -71,6 +71,11 @@ public class Main {
         shortlist.forEach((career, score) ->
                 System.out.println(career.getCareerName() + ": " + score + " points"));
 
+
+        //test for the career advisor creating a development resource
+        CareerAdvisor newAdvisor = new CareerAdvisor(1, "Kabanshi","Kafca", "password","Email");
+
+
         }
 
 
