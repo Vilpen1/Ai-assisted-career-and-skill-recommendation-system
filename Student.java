@@ -81,4 +81,6 @@ public class Student extends Users {
     public void DisplaySuitabilityScore() {
         System.out.println(careerSuitabilityScore);
     }
+
+
 }

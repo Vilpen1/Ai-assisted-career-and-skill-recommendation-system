@@ -1,9 +1,6 @@
 import database.Database;
 
-import java.util.ArrayList;
-import java.util.EnumSet;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class Main {
     private void browse(){}
@@ -70,6 +67,13 @@ public class Main {
         Map<Career, Integer> shortlist = registry.scoreShortlist(newStudent);
         shortlist.forEach((career, score) ->
                 System.out.println(career.getCareerName() + ": " + score + " points"));
+
+        //test for student resource recommendation
+        ResourceRegistry newResourceRegistry = new ResourceRegistry();
+        Set<Skill> skills = EnumSet.of(Skill.Coding,Skill.Teamwork);
+        DevelopmentResource newDevelopmentResource = new DevelopmentResource(1,"newResource","Description", ResourceType.BOOK, skills );
+        newResourceRegistry.addResource(newDevelopmentResource);
+        System.out.println(newResourceRegistry.findBySkills(newStudent.studentProfile.getSkills())); //returns a list of resources
 
 
         //test for the career advisor creating a development resource
