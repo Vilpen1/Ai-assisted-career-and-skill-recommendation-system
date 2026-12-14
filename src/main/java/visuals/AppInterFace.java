@@ -10,7 +10,7 @@ import java.io.IOException;
 public class AppInterFace extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("Login.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("../src/main/resources/Login.fxml"));
         Scene scene = new Scene(loader.load(), 320, 240);
         stage.setTitle("AI GUI");
         stage.setScene(scene);

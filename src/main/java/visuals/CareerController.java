@@ -2,7 +2,6 @@ package visuals;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.collections.*;
 
 public class CareerController {
     @FXML

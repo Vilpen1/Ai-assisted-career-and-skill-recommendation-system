@@ -5,7 +5,7 @@ import java.sql.*;
 /// try yours and see if it works
 
 public class Database {
-    private static String dbURL = "jdbc:postgresql://localhost:5432/postgres";
+    private static String dbURL = "jdbc:sqlite:careers.db";
     private static String username;
     private static String password;
     private static Connection db;
@@ -20,7 +20,7 @@ public class Database {
 
         try {
             db = DriverManager.getConnection(dbURL, username, password);
-            System.out.println("Connected to database successfully");
+            System.out.println("Connected to src.main.java.database successfully");
         } catch (SQLException e) {
             System.out.println("Connection Failed! Check output console");
         }
@@ -31,7 +31,7 @@ public class Database {
             db.close();
             System.out.println("Database successfully closed");
         } catch (SQLException e) {
-            System.out.println("Failed to close database connection");
+            System.out.println("Failed to close src.main.java.database connection");
         }
     }
 

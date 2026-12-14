@@ -1,7 +1,6 @@
 package database;
 
 import DataAccessObjects.UserDAO;
-import Sessions.Career; //pass on a Career variable
 
 public class CareerImplementation implements UserDAO {
     @Override

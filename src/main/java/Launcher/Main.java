@@ -1,15 +1,9 @@
 package Launcher;
 
-import Sessions.Career;
 import database.Database;
 import visuals.AppInterFace;
 
 import javafx.application.Application;
-
-import java.io.IOException;
-import java.sql.SQLException;
-import java.util.EnumSet;
-import java.util.Map;
 
 public class Main {
 
@@ -35,7 +29,7 @@ public class Main {
         newStudent.DisplayStudent();
         newStudent.DisplayStudentProfile();
 
-    //have added a Sessions.CareerRegistry to add all the careers and store them, don't to add students to the registry, because only 1 student can use a single instance of this program at a time
+    //have added a src.main.java.Sessions.CareerRegistry to add all the careers and store them, don't to add students to the registry, because only 1 student can use a single instance of this program at a time
     CareerRegistry registry = new CareerRegistry(); //registry should only be accessed by the Career advisor
 
     //Test for creating a new Career and its requirements

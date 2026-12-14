@@ -34,7 +34,7 @@ public class LoginController {
         //Auto Close on Completion getStage() stage.close()
         //replace true with verification call
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("Career.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("../src/main/resources/Career.fxml"));
             Parent CareerWindow = (Parent) loader.load();
             //Close current window
             Stage stage = (Stage) btnLogin.getScene().getWindow();
@@ -52,7 +52,7 @@ public class LoginController {
     @FXML
     public void RegistrationWindow(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("Registration.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("../src/main/resources/Registration.fxml"));
             Parent RegWindow = (Parent) loader.load();
             Stage stage = (Stage) btnLogin.getScene().getWindow();
             stage.close();
