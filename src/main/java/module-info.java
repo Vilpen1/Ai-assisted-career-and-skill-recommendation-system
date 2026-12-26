@@ -1,11 +1,11 @@
 module Ai.assisted.career.and.skill.recommendation.system {
     requires javafx.controls;
     requires javafx.fxml;
-    requires java.sql;
     requires javafx.graphics;
-    requires org.xerial.sqlitejdbc;
+    requires java.sql;
+    //requires org.xerial.sqlitejdbc; needed to make it lightweight
 
 
-    opens visuals to  javafx.fxml;
-    exports visuals;
+    opens Visuals to  javafx.fxml;
+    exports Visuals;
 }

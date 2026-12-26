@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="Visuals.CPMController"
+            stylesheets="@../CSS/homescreen.css">
+
+    <top>
+        <Label text="Career Profile Manager" BorderPane.alignment="CENTER" styleClass="title-label">
+            <BorderPane.margin>
+                <Insets top="12" bottom="8"/>
+            </BorderPane.margin>
+        </Label>
+    </top>
+
+    <!-- Existing careers -->
+    <left>
+        <VBox spacing="8" prefWidth="320">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="15"/>
+            </padding>
+            <Label text="Existing careers" styleClass="field-label"/>
+            <TableView fx:id="careerTable" VBox.vgrow="ALWAYS">
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+                <columns>
+                    <TableColumn fx:id="nameCol" text="Career" prefWidth="150"/>
+                    <TableColumn fx:id="profileCol" text="Profile" prefWidth="150"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </left>
+
+    <!-- Editor -->
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="15" bottom="10" left="10"/>
+            </padding>
+            <Label fx:id="modeLabel" text="New career" styleClass="field-label"/>
+
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="160" prefWidth="160"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Career Name"
+                       GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="careerNameField" prefWidth="330"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Profile (field of study)"
+                       GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="careerProfileField" prefWidth="330"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Description"
+                       GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextArea fx:id="descriptionArea" prefHeight="90" wrapText="true"
+                          GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <HBox spacing="15">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Required skills (Ctrl-click for several)"/>
+                    <ListView fx:id="skillList" prefHeight="160"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Required degrees"/>
+                    <ListView fx:id="degreeList" prefHeight="160"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <padding>
+                <Insets top="10" right="15" bottom="12" left="15"/>
+            </padding>
+            <Button fx:id="newButton" text="New" styleClass="button-secondary" onAction="#newCareer"/>
+            <Button fx:id="saveCareerButton" text="Save" styleClass="button-primary"
+                    onAction="#saveSaveCareerButton"/>
+            <Button fx:id="deleteButton" text="Delete" styleClass="button-secondary" onAction="#deleteCareer"/>
+            <Button fx:id="cancelButton" text="Back" styleClass="button-secondary" onAction="#onBack"/>
+        </HBox>
+    </bottom>
+</BorderPane>
+

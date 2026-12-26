@@ -1,0 +1,131 @@
+/* homescreen.css */
+
+.root {
+    -fx-background-color: #f2e6d9;
+}
+
+/* Search field */
+#searchField {
+    -fx-background-color: transparent;
+    -fx-border-color: #333;
+    -fx-border-radius: 4;
+    -fx-font-size: 14;
+    -fx-padding: 6 10 6 10;
+    -fx-pref-width: 250;
+}
+
+/* User button */
+#userButton {
+    -fx-background-color: transparent;
+    -fx-border-color: #333;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-font-size: 14;
+    -fx-padding: 6 14 6 14;
+    -fx-cursor: hand;
+}
+
+#userButton:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Table styling */
+#careerTable {
+    -fx-background-color: transparent;
+    -fx-border-color: #333;
+    -fx-border-radius: 4;
+    -fx-table-cell-border-color: transparent;
+    -fx-table-header-border-color: transparent;
+}
+
+#careerTable .column-header-background {
+    -fx-background-color: #333;
+    -fx-background-radius: 4 4 0 0;
+}
+
+#careerTable .column-header-background .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 14;
+}
+
+#careerTable .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+#careerTable .table-row-cell {
+    -fx-background-color: white;
+    -fx-border-color: #333;
+    -fx-border-width: 0 0 1 0;
+}
+
+#careerTable .table-row-cell:odd {
+    -fx-background-color: #f9f5f0;
+}
+
+#careerTable .table-cell {
+    -fx-border-color: transparent;
+    -fx-padding: 10;
+    -fx-font-size: 13;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* Table column widths */
+#careerColumn {
+    -fx-max-width: 150;
+    -fx-min-width: 100;
+}
+
+#descriptionColumn {
+    -fx-max-width: 600;
+}
+
+/* ---- Shared styles for the other screens ---- */
+
+.title-label {
+    -fx-font-size: 18;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333;
+}
+
+.field-label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #333;
+}
+
+.hint-label {
+    -fx-font-size: 11;
+    -fx-text-fill: #555;
+}
+
+.card-pane {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #333;
+    -fx-border-radius: 8;
+}
+
+.button-primary {
+    -fx-background-color: #333;
+    -fx-text-fill: white;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+
+.button-primary:hover {
+    -fx-background-color: #555;
+}
+
+.button-secondary {
+    -fx-background-color: transparent;
+    -fx-border-color: #333;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-text-fill: #333;
+    -fx-cursor: hand;
+}
+
+.button-secondary:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.06);
+}

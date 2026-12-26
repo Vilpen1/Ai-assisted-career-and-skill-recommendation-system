@@ -1,9 +1,14 @@
 package Launcher;
 
-import database.Database;
-import visuals.AppInterFace;
+import Database.Database;
+import Visuals.AppInterFace;
+import Session.Career;
 
 import javafx.application.Application;
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.EnumSet;
+import java.util.Map;
 
 public class Main {
 
@@ -11,16 +16,19 @@ public class Main {
         System.out.println("Welcome to Kafca, your Ai assisted application designed to help students find their careers.");
 
         Database db = new Database("kafka","kafka123");
-        db.Connect();
+        if(!db.isConnected()){
+            System.err.println("Database Not Connected");
+            return;
+        }
         Application.launch(AppInterFace.class, args);
         try {
             db.Disconnect();
         } catch (NullPointerException e) {
             System.err.println("There was Nothing to Disconnect: "+e.getMessage());
         }
-
-
     }
+    //Can't blame us for getting a CLI model to work first
+
     /*
     //Test for creating a student and their respective student profile
     StudentController newStudent = new StudentController(1, "Fair","Vilpen","dude","12/05/2006","65 eliz",21);

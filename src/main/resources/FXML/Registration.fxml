@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="Visuals.RegistrationController"
+            prefHeight="500.0" prefWidth="650.0"
+            stylesheets="@../CSS/homescreen.css">
+    <top>
+        <Label fx:id="titleLabel" text="Student Registration"
+               BorderPane.alignment="CENTER" styleClass="title-label">
+            <BorderPane.margin>
+                <Insets top="16"/>
+            </BorderPane.margin>
+        </Label>
+    </top>
+
+    <center>
+        <VBox spacing="12" alignment="TOP_CENTER">
+            <padding>
+                <Insets top="20" right="30" bottom="20" left="30"/>
+            </padding>
+
+            <!-- Student-only details (hidden when an advisor registers another advisor) -->
+            <GridPane fx:id="studentFields" hgap="10" vgap="12" alignment="CENTER">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="110" prefWidth="110"/>
+                    <ColumnConstraints prefWidth="260"/>
+                </columnConstraints>
+                <Label text="First Name" styleClass="field-label"
+                       GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="firstnameField" promptText="First Name" prefWidth="260"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Last Name" styleClass="field-label"
+                       GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="lastnameField" promptText="Last Name" prefWidth="260"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Gender" styleClass="field-label"
+                       GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="genderComboBox" prefWidth="260"
+                          GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Date of Birth" styleClass="field-label"
+                       GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="dOb" prefWidth="260"
+                            GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Address" styleClass="field-label"
+                       GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="addressField" promptText="Address" prefWidth="260"
+                           GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <!-- Account details used by both students and advisors -->
+            <GridPane hgap="10" vgap="12" alignment="CENTER">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="110" prefWidth="110"/>
+                    <ColumnConstraints prefWidth="260"/>
+                </columnConstraints>
+                <Label text="Username" styleClass="field-label"
+                       GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="usernameField" promptText="Username" prefWidth="260"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Password" styleClass="field-label"
+                       GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <PasswordField fx:id="passwordField" promptText="Password" prefWidth="260"
+                               GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Label fx:id="hintLabel" wrapText="true" styleClass="hint-label" maxWidth="460"/>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Button fx:id="submitButton" text="Register" styleClass="button-primary"
+                        onAction="#onRegisterStudent"/>
+                <Button fx:id="btnaddAdvisor" text="Add Advisor" styleClass="button-primary"
+                        onAction="#RegisterAdvisor"/>
+                <Button fx:id="cancelbutton" text="Cancel" styleClass="button-secondary"
+                        onAction="#onCancel"/>
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>
+<!-- Clear form Method needed-->
