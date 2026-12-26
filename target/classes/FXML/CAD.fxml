@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="Visuals.CADController"
+            stylesheets="@../CSS/homescreen.css">
+    <top>
+        <MenuBar>
+            <Menu text="File">
+                <MenuItem text="Logout" onAction="#onLogout"/>
+            </Menu>
+            <Menu text="Help">
+                <MenuItem text="Manage Career Profiles creates, edits and deletes careers."/>
+            </Menu>
+        </MenuBar>
+    </top>
+
+    <center>
+        <VBox alignment="CENTER" spacing="15">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <Label text="Career Advisor Dashboard" styleClass="title-label"/>
+            <Label fx:id="welcomeLabel" text=""/>
+            <Button fx:id="btnCareerProfileManager" prefWidth="220" styleClass="button-primary"
+                    text="Manage Career Profiles" onAction="#viewProfile"/>
+            <Button fx:id="btnRegisterAdvisor" prefWidth="220" styleClass="button-secondary"
+                    text="Register Advisor" onAction="#onRegisterAdvisor"/>
+            <Button fx:id="btnViewStudents" prefWidth="220" styleClass="button-secondary"
+                    text="View Students" onAction="#onViewStudents"/>
+            <Button fx:id="btnLogout" prefWidth="220" styleClass="button-secondary"
+                    text="Logout" onAction="#onLogout"/>
+        </VBox>
+    </center>
+
+</BorderPane>
